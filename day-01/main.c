@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -49,6 +50,20 @@ int main(int argc, char *argv[]) {
 
     int part_one = id_counts[0].id * id_counts[1].id * id_counts[2].id;
 
+    // TODO: Yup, this definitely needs a proper hash table!!!
+    int part_two = 1;
+    size_t bottom_count = 0;
+    for (size_t i = MAX_IDS - 1; i >= 1; --i) {
+        if (id_counts[i].count > 0) {
+            part_two *= id_counts[i].id;
+            bottom_count++;
+        }
+        if (bottom_count >= 3) {
+            break;
+        }
+    }
+
     printf("--- Day 1: Dusty Shed ---\n");
     printf("Answer for part 1: %d\n", part_one);
+    printf("Answer for part 2: %d\n", part_two);
 }

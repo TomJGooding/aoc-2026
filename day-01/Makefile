@@ -3,9 +3,9 @@ CFLAGS = -Wall -Wextra
 main: main.c
 
 .PHONY: test
-test:
+test: main
 	./main example.txt
 
 .PHONY: solve
-solve:
+solve: main
 	./main input.txt
